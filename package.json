@@ -2,9 +2,11 @@
   "name": "@mrfokus/vue-date-range",
   "version": "0.0.1",
   "description": "Гибкий Vue 3 компонент выбора даты с поддержкой диапазонных дат.",
+  "publishConfig": {
+    "access": "public"
+  },
   "keywords": [
     "vue",
-    "date-picker",
     "calendar",
     "component",
     "vue3",
@@ -25,7 +27,7 @@
   },
   "homepage": "https://github.com/mrfokus/vue-date-range#readme",
   "bin": {
-    "@mrfokus/vue-date-picker": "./cli/init.js"
+    "@mrfokus/vue-date-range": "./cli/init.js"
   },
   "scripts": {
     "build": "tsup cli/init.ts --format esm --target node20 --out-dir cli"
