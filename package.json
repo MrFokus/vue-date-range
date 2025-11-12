@@ -1,12 +1,11 @@
 {
-  "name": "@mrfokus/vue-date-picker",
-  "version": "0.2.7",
-  "description": "Гибкий Vue 3 компонент выбора даты с поддержкой одиночных и диапазонных дат.",
+  "name": "@mrfokus/vue-date-range",
+  "version": "0.0.1",
+  "description": "Гибкий Vue 3 компонент выбора даты с поддержкой диапазонных дат.",
   "keywords": [
     "vue",
     "date-picker",
     "calendar",
-    "datepicker",
     "component",
     "vue3",
     "date-range",
@@ -19,12 +18,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/mrfokus/vue-date-picker.git"
+    "url": "https://github.com/mrfokus/vue-date-range.git"
   },
   "bugs": {
-    "url": "https://github.com/mrfokus/vue-date-picker/issues"
+    "url": "https://github.com/mrfokus/vue-date-range/issues"
   },
-  "homepage": "https://github.com/mrfokus/vue-date-picker#readme",
+  "homepage": "https://github.com/mrfokus/vue-date-range#readme",
   "bin": {
     "@mrfokus/vue-date-picker": "./cli/init.js"
   },

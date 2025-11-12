@@ -1,1 +1,1 @@
-export { default as DatePicker } from "./components/DatePicker.vue";
+export { default as DateRange } from "./components/DateRange.vue";

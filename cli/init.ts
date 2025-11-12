@@ -85,19 +85,19 @@ async function copyFile(from, to) {
   }
 }
 
-async function installDatePicker() {
+async function installDateRange() {
   const { componentPath } = await inquirer.prompt([
     {
       name: "componentPath",
       type: "input",
-      message: "Куда установить компонент DatePicker.vue?",
+      message: "Куда установить компонент DateRange.vue?",
       default: "./components",
     },
   ]);
 
   await copyFile(
-    "components/DatePicker.vue",
-    path.join(componentPath, "DatePicker.vue")
+    "components/DateRange.vue",
+    path.join(componentPath, "DateRange.vue")
   );
   return componentPath;
 }
@@ -105,7 +105,7 @@ async function installDatePicker() {
 async function main() {
   await ensureRekaUIInstalled();
   await ensureInternationalizedDateInstalled();
-  await installDatePicker();
+  await installDateRange();
 }
 
 main();

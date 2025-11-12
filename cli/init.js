@@ -73,24 +73,24 @@ async function copyFile(from, to) {
     console.warn(`\u26A0\uFE0F \u0424\u0430\u0439\u043B "${from}" \u043D\u0435 \u043D\u0430\u0439\u0434\u0435\u043D, \u043F\u0440\u043E\u043F\u0443\u0449\u0435\u043D\u043E`);
   }
 }
-async function installDatePicker() {
+async function installDateRange() {
   const { componentPath } = await inquirer.prompt([
     {
       name: "componentPath",
       type: "input",
-      message: "\u041A\u0443\u0434\u0430 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C \u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442 DatePicker.vue?",
+      message: "\u041A\u0443\u0434\u0430 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C \u043A\u043E\u043C\u043F\u043E\u043D\u0435\u043D\u0442 DateRange.vue?",
       default: "./components"
     }
   ]);
   await copyFile(
-    "components/DatePicker.vue",
-    path.join(componentPath, "DatePicker.vue")
+    "components/DateRange.vue",
+    path.join(componentPath, "DateRange.vue")
   );
   return componentPath;
 }
 async function main() {
   await ensureRekaUIInstalled();
   await ensureInternationalizedDateInstalled();
-  await installDatePicker();
+  await installDateRange();
 }
 main();

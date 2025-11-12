@@ -1,41 +1,47 @@
-# 📅 @mrfokus/vue-date-picker-3
+# Vue Range Date Picker
 
-Vue 3 компонент выбора даты с поддержкой одиночных дат и диапазонов. Полностью на TypeScript, с возможностью кастомизации через `slot`-ы и переменные CSS.
+Компонент выбора диапазона дат на Vue 3 с локалью **ru**, построенный на базе [`reka-ui`](https://www.reka-ui.com/).
+Поддерживает выбор одной или нескольких дат, кастомизацию и адаптацию под ваш дизайн с помощью CSS-переменных.
 
----
+> ⚠️ **Важно**  
+> Этот компонент предназначен для использования внутри Vue 3-проекта.  
+> Он **не является самостоятельным виджетом** и устанавливается как часть вашего фронтенд-проекта.
+>
+> Перед установкой убедитесь, что у вас:
+>
+> - Vue 3
+> - Vite / Nuxt 3 / аналогичный сборщик
+> - TypeScript (рекомендуется)
 
 ## 🚀 Установка
 
 ```bash
-npx @mrfokus/vue-date-picker
+npx @mrfokus/vue-date-range
+```
+
+Также убедитесь, что у вас установлены зависимости:
+
+```bash
+npm install reka-ui @internationalized/date
 ```
 
 ---
-## Библиотека содержит несколько компонентов
 
-|Компонент| Описание|
-|---------|---------|
-|`DatePicker.vue`| Базовый дата пикер с возможностью выбора диапазона|
-|`DoubleDatePicker.vue`|Обертка для DatePicker. Содержит в себе 2 календаря и имеет такие же входные параметры|
-
----
-
-## ⚠️ Важно – DoubleDatePicker.vue содержит в себе компонент DatePicker.vue, без него работать не будет. 
-## ⚠️ Также проверяйте пути иморта DatePicker в DoubleDatePicker 
-
-
-## 🧩 Использование
+## 📦 Использование
 
 ```vue
 <script setup lang="ts">
-import DatePicker from 'your_path/vue-date-picker-3'
+import { ref } from "vue";
+import DateRange from "your_path";
+
+const range = ref({
+  start: new Date(),
+  end: null,
+});
 </script>
 
 <template>
-  <DatePicker
-    v-model="value"
-    mode="range" <!-- или "pick" -->
-  />
+  <DateRange v-model="range" :number-of-months="2" />
 </template>
 ```
 
@@ -43,50 +49,76 @@ import DatePicker from 'your_path/vue-date-picker-3'
 
 ## ⚙️ Свойства
 
-| Свойство       | Тип                             | Описание                                 |
-|----------------|----------------------------------|-------------------------------------------|
-| `v-model`      | `Date \| { start: Date, end: Date }` | Активное значение (выбор даты или диапазона) |
-| `mode`         | `'range' | 'pick'`             | Режим выбора: одиночная дата или диапазон |
+| Свойство                        | Тип                                          | По умолчанию | Описание                                          |
+| ------------------------------- | -------------------------------------------- | ------------ | ------------------------------------------------- |
+| `modelValue`                    | `{ start: Date \| null; end: Date \| null }` | —            | Текущее значение диапазона                        |
+| `numberOfMonths`                | `number`                                     | `1`          | Количество отображаемых месяцев                   |
+| `locale`                        | `string`                                     | `'ru'`       | Локаль календаря                                  |
+| `allowNonContiguousRanges`      | `boolean`                                    | `true`       | Разрешить выбор несмежных диапазонов              |
+| `disableDaysOutsideCurrentView` | `boolean`                                    | `true`       | Скрыть дни, не относящиеся к текущему месяцу      |
+| `preventDeselect`               | `boolean`                                    | `true`       | Запретить снятие выделения после выбора диапазона |
+
+События:
+
+| Событие             | Аргументы                                    | Описание                                |
+| ------------------- | -------------------------------------------- | --------------------------------------- |
+| `update:modelValue` | `{ start: Date \| null; end: Date \| null }` | Срабатывает при изменении выбранных дат |
 
 ---
 
-## 🎨 Стилизация
+## 🎨 Кастомизация
 
-### Кастом компонентов производится через css и заданные классы
-
-Компонент использует CSS-переменные:
+Компонент полностью стилизуется с помощью CSS-переменных:
 
 ```css
---dp-gap: 16px;
---dp-text-color: #191135;
---dp-border-radius: 24px;
---dp-border: 1px solid #E8E7EB;
---dp-background: white;
---dp-primary: #0E1829;
---dp-day-highlight: #F2F4F7;
---dp-other-month-color: #9C99A8;
---dp-days-border-radius: 10px;
+:root {
+  --dp-color-bg: #ffffff;
+  --dp-color-text: #0e1829;
+  --dp-color-muted: #f2f4f7;
+  --dp-color-selected-bg: #0e1829;
+  --dp-color-selected-text: #ffffff;
+  --dp-radius: 16px;
+  --dp-radius-day: 10px;
+  --dp-shadow: 0 0 16px -2px rgba(14, 24, 41, 0.12);
+  --dp-spacing: 20px;
+  --dp-cell-size: 32px;
+  --dp-cell-gap: 2px;
+  --dp-font-family: "Inter", sans-serif;
+}
 ```
 
-Ты можешь переопределить их в своём проекте через глобальный CSS.
+Также доступны слоты для замены иконок навигации и добавления разделителей между месяцами:
+
+```vue
+<DateRange v-model="range">
+  <template #prev-icon>
+    <MyCustomPrevIcon />
+  </template>
+
+  <template #next-icon>
+    <MyCustomNextIcon />
+  </template>
+
+  <template #divider>
+    <hr class="my-divider" />
+  </template>
+</DateRange>
+```
 
 ---
 
-## 🧱 Слоты
+## 🧩 Особенности
 
-Компонент максимально кастомизируем. Все важные элементы вынесены в слоты:
-
-| Слот              |Описание|
-|-------------------|----------------------------------------------------|
-| `header`          | Обёртка для заголовка                              |
-| `prev-button`     | Кнопка "предыдущий месяц"                          |
-| `next-button`     | Кнопка "следующий месяц"                           |
-| `current-day`     | Текст текущего месяца/года                         |
-| `day-week`        | Отображение названий дней недели                   |
-| `days`            | Обёртка всех дней                                  |
-| `:name="timestamp"` | Слот для отдельной ячейки календаря по `getTime()` |
+- 🌍 Локализация `ru`
+- 📅 Выбор диапазона или одной даты
+- 🧱 Полностью кастомизируемый интерфейс
+- 💅 Поддержка CSS-переменных для простого редизайна
+- ⚡ Построен на `reka-ui`, совместим с Vue 3 + TypeScript
 
 ---
 
+## 🪪 Лицензия
 
-## Разработано с 💛 by [@mrfokuss](https://github.com/mrfokuss)
+[MIT](LICENSE)
+
+---
